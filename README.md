@@ -74,9 +74,10 @@ int Run(IntPtr self, IntPtr ownerHwnd, int mode); // mode = 0
 - **② 另一台笔记本（2026-12-20 晚，独立的新 agent 只凭本仓库链接 + 一段提示词完成）**：
   Windows 11 **家庭中文版** 26H2 build **26300.9974**，**MicrosoftAccount（微软账户）**；DSH 终端是管理员
   → 脚本自动经 Explorer 降权 → `wizard returned 0x00000000` → `background.png` 321,876 字节（21:45:26）、
-  `bgcx=1083`、`bgcy=829`；用户本人确认图片密码设置成功。
+  `bgcx=1083`、`bgcy=829`；用户本人随后 Win+L 锁屏画手势解锁，实测通过。
   微软账户的前提：没有启用「仅允许对此设备上的 Microsoft 帐户使用 Windows Hello 登录」
   （测试机 `DevicePasswordLessBuildVersion=0`）；该选项开启时密码类入口会被隐藏。
+- ② 的 Win+L 手势解锁已由用户本人实测通过。
 - 未实测：工作/学校账户、Windows 10、更老的 Windows 11 版本。
 
 ## 调研（截至 2026-12-20，GitHub 已登录后复核）
