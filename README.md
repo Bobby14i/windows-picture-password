@@ -47,7 +47,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\wizard.ps1 -CheckOnly
 ## 前提
 
 - Windows 11 26100.8875 / 26200.8875 / 26300+；旧版本本来就有入口，不必用本脚本。
-- 账户**已设置过密码**（不能空密码）；本地账户最稳。
+- 账户**已设置过密码**（不能空密码）；**本地账户和微软账户都已实测成功**。微软账户需关闭「仅允许对此设备上的 Microsoft 帐户使用 Windows Hello 登录」选项（测试机 `DevicePasswordLessBuildVersion=0`）。
 - 当前已登录的交互桌面会话（要有人点向导）。
 - **不需要**旧系统盘、旧 DLL、改注册表、改策略。
 
@@ -67,10 +67,17 @@ int Run(IntPtr self, IntPtr ownerHwnd, int mode); // mode = 0
 
 ## 已验证环境
 
-- Windows 11 26H2 build 26300.10251，本地管理员账户，PowerShell 5.1（Windows PowerShell）
-- 普通权限：注册返回 `0x00000000`，数据与注册表写入成功，`Win+L` 锁屏画手势可解锁
-- 管理员权限复测：同一脚本同一向导，点“选择图片”立即报“注册失败”（所以必须降权）
-- 2026-12-20 按 SKILL.md 完整重走一遍：`admin=False`，返回 0，数据时间戳更新
+- **① 本机**：Windows 11 26H2 build 26300.10251，本地管理员账户，PowerShell 5.1
+  - 普通权限：注册返回 `0x00000000`，数据与注册表写入成功，`Win+L` 锁屏画手势可解锁
+  - 管理员权限复测：同一脚本同一向导，点“选择图片”立即报“注册失败”（所以必须降权）
+  - 2026-12-20 按 SKILL.md 完整重走一遍：`admin=False`，返回 0，数据时间戳更新
+- **② 另一台笔记本（2026-12-20 晚，独立的新 agent 只凭本仓库链接 + 一段提示词完成）**：
+  Windows 11 **家庭中文版** 26H2 build **26300.9974**，**MicrosoftAccount（微软账户）**；DSH 终端是管理员
+  → 脚本自动经 Explorer 降权 → `wizard returned 0x00000000` → `background.png` 321,876 字节（21:45:26）、
+  `bgcx=1083`、`bgcy=829`；用户本人确认图片密码设置成功。
+  微软账户的前提：没有启用「仅允许对此设备上的 Microsoft 帐户使用 Windows Hello 登录」
+  （测试机 `DevicePasswordLessBuildVersion=0`）；该选项开启时密码类入口会被隐藏。
+- 未实测：工作/学校账户、Windows 10、更老的 Windows 11 版本。
 
 ## 调研（截至 2026-12-20，GitHub 已登录后复核）
 
